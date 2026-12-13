@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Timer e calendario personale per fare 20 flessioni al giorno.">
+  <meta name="theme-color" content="#0b1220">
+  <title>20 flessioni al giorno</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="compact-header">
+      <div>
+        <p class="eyebrow">La tua promessa, enkeleid</p>
+        <h1>20 flessioni.<svg class="outline-title" viewBox="0 0 372 54" role="img" aria-label="Ogni giorno."><text x="1" y="42">OGNI GIORNO.</text></svg></h1>
+      </div>
+      <span class="today-pill" id="today-pill">Da fare</span>
+    </header>
+
+    <section class="view active" id="view-timer" role="tabpanel" aria-labelledby="tab-timer">
+      <div class="card session">
+        <p class="label" id="today-date">Oggi</p>
+        <p class="timer" id="timer" aria-label="Tempo della sessione">00:00.0</p>
+        <p class="instruction" id="today-text">Premi Start, fai le tue 20 flessioni, poi premi Finish.</p>
+        <button type="button" class="start-button" id="start-finish">START</button>
+        <div class="session-secondary">
+          <button type="button" class="ghost-button" id="pause-resume" hidden>Pausa</button>
+          <button type="button" class="ghost-button danger" id="cancel-session" hidden>Annulla</button>
+        </div>
+        <p class="message" id="message" aria-live="polite"></p>
+      </div>
+
+      <div class="stats">
+        <article class="stat card"><strong id="streak">0</strong><span>giorni di fila</span></article>
+        <article class="stat card"><strong id="completed-days">0</strong><span>giorni fatti</span></article>
+        <article class="stat card"><strong id="best-time">—</strong><span>miglior tempo</span></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+      <div class="card">
+        <div class="calendar-header">
+          <div>
+            <p class="label">Calendario</p>
+            <h2>Giorni fatti</h2>
+          </div>
+          <div class="month-nav">
+            <button type="button" class="small-button" id="prev-month" aria-label="Mese precedente">‹</button>
+            <button type="button" class="small-button" id="next-month" aria-label="Mese successivo">›</button>
+          </div>
+        </div>
+        <p class="month-name" id="month-name"></p>
+        <div class="weekdays" aria-hidden="true">
+          <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <p class="calendar-hint">Tocca un giorno passato o di oggi per segnarlo come fatto o correggerlo.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="card">
+        <p class="label">Registro timer</p>
+        <h2>Sessioni recenti</h2>
+        <ul class="history" id="history"></ul>
+        <p class="empty" id="history-empty">Nessuna sessione con timer salvata: la prima può essere quella di oggi.</p>
+      </div>
+      <footer>
+        <p>Calendario e sessioni restano salvati in questo browser.</p>
+        <p>© <span id="year"></span> enkeleid · Creato con Muse</p>
+      </footer>
+    </section>
+  </main>
+
+  <nav class="toolbar" role="tablist" aria-label="Sezioni dell’app">
+    <button type="button" class="toolbar-button active" id="tab-timer" role="tab" aria-selected="true" aria-controls="view-timer" data-view="timer">
+      <span class="toolbar-icon" aria-hidden="true">◷</span>
+      <span>Timer</span>
+    </button>
+    <button type="button" class="toolbar-button" id="tab-calendar" role="tab" aria-selected="false" aria-controls="view-calendar" data-view="calendar">
+      <span class="toolbar-icon" aria-hidden="true">▦</span>
+      <span>Calendario</span>
+    </button>
+    <button type="button" class="toolbar-button" id="tab-history" role="tab" aria-selected="false" aria-controls="view-history" data-view="history">
+      <span class="toolbar-icon" aria-hidden="true">☰</span>
+      <span>Registro</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
