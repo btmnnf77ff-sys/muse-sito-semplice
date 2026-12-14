@@ -506,3 +506,17 @@ body::before{background-image:url("data:image/gif;base64,R0lGODlhZgHeAYf/AP7//wM
 .toolbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(560px,calc(100vw - 1.5rem))!important;max-width:calc(100vw - 1.5rem)}
 .app{padding-top:calc(1.4rem + env(safe-area-inset-top))}
 html,body{overflow-x:hidden}
+
+/* Toolbar più bassa e fissa, senza coprire le statistiche */
+.toolbar{bottom:calc(.45rem + env(safe-area-inset-bottom))!important}
+.app{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))!important}
+body{padding-bottom:0!important}
+/* Giorni fatti nel calendario: gradiente vivo con bagliore */
+.calendar-day.completed{
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9 45%,#6366f1)!important;
+  color:#fff!important;border-color:rgba(165,243,252,.8)!important;
+  box-shadow:0 6px 16px rgba(14,165,233,.45),inset 0 1px 0 rgba(255,255,255,.65)!important;
+  animation:done-glow 2.6s ease-in-out infinite alternate;
+}
+.calendar-day.completed::after{color:#e0faff!important;text-shadow:0 1px 4px rgba(2,32,71,.6)}
+@keyframes done-glow{from{filter:brightness(1)}to{filter:brightness(1.18)}}
