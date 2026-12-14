@@ -1,0 +1,17 @@
+name: Promemoria flessioni
+on:
+  schedule:
+    # un po' prima delle 18: GitHub spesso parte in ritardo
+    - cron: "47 17 * * *"
+      timezone: "Europe/Rome"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/flessioni-push.js
+        env:
+          PUSH_FLESSIONI: ${{ secrets.PUSH_FLESSIONI }}

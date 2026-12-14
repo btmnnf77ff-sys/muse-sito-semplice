@@ -4,8 +4,8 @@
 [hidden]{display:none!important}
 html{background:#05070d}
 body{font-family:var(--ff);color:var(--ink);min-height:100dvh;overflow-x:hidden}
-#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=9) center/cover}
-@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=9)}*{animation:none!important;transition:none!important}}
+#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=10) center/cover}
+@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=10)}*{animation:none!important;transition:none!important}}
 main{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom))}
 header{margin-bottom:14px}
 h1{font-size:min(10.4vw,46px);font-weight:800;line-height:1.06;letter-spacing:-.01em}
@@ -98,3 +98,6 @@ nav button[aria-current] svg{background:rgba(125,180,255,.16)}
 #party i.last::before{transform-origin:left;animation:hook .7s .45s cubic-bezier(.32,.72,0,1) both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 @keyframes hook{from{transform:scaleX(0)}}
+.push{margin-top:12px}
+.push p{margin:6px 0 10px;font-size:14px;color:var(--mut)}
+.push button{width:100%;min-height:48px;border-radius:24px;font-weight:600}
