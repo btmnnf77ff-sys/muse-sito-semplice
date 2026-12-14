@@ -61,8 +61,8 @@ function log() {
 
 function render() {
   const done = !!state.days[key(new Date())], r = state.run;
-  $('date').textContent = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('today').textContent = done ? 'Oggi: Fatto ✓' : 'Oggi: Da fare';
+  const day = new Date().toLocaleDateString('it-IT', { weekday: 'long' });
+  $('today').textContent = day[0].toUpperCase() + day.slice(1) + (done ? ': fatto ✓' : ': da fare');
   $('today').classList.toggle('done', done);
   $('main').textContent = r ? 'FINISH' : 'START';
   $('main').classList.toggle('run', !!r);
