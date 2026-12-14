@@ -4,8 +4,8 @@
 [hidden]{display:none!important}
 html{background:#05070d}
 body{font-family:var(--ff);color:var(--ink);min-height:100dvh;overflow-x:hidden}
-#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=8) center/cover}
-@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=8)}*{animation:none!important;transition:none!important}}
+#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=9) center/cover}
+@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=9)}*{animation:none!important;transition:none!important}}
 main{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom))}
 header{margin-bottom:14px}
 h1{font-size:min(10.4vw,46px);font-weight:800;line-height:1.06;letter-spacing:-.01em}
@@ -85,3 +85,16 @@ nav button[aria-current] svg{background:rgba(125,180,255,.16)}
 #days button.done.l::before{left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 #days button.done.r::before{right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 #days button.now{color:#ffb888;font-weight:800}
+#party{position:fixed;z-index:9;left:16px;right:16px;top:38%;max-width:428px;margin:0 auto;padding:22px 14px;text-align:center;border-radius:18px;background:rgba(10,14,24,.97);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.6);animation:in .45s cubic-bezier(.32,.72,0,1) both}
+#party b{display:block;font-size:26px;font-weight:800;margin-bottom:14px}
+#party div{display:grid;grid-template-columns:repeat(7,1fr)}
+#party i{position:relative;isolation:isolate;height:36px;line-height:36px;font-style:normal;font-size:14px;font-weight:600;color:var(--mut)}
+#party i.on{color:#fff}
+#party i.on::before{content:"";position:absolute;z-index:-1;inset:0;background:#1f5e63}
+#party i.on:first-child::before,#party i:not(.on)+i.on::before{border-radius:18px 0 0 18px}
+#party i.on:has(+i:not(.on))::before,#party i.on:last-child::before{border-radius:0 18px 18px 0}
+#party i:not(.on)+i.on:has(+i:not(.on))::before,#party i:not(.on)+i.on:last-child::before,#party i.on:first-child:has(+i:not(.on))::before{border-radius:18px}
+#party i.last{color:#ffb888;font-weight:800}
+#party i.last::before{transform-origin:left;animation:hook .7s .45s cubic-bezier(.32,.72,0,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes hook{from{transform:scaleX(0)}}

@@ -89,10 +89,29 @@ $('main').onclick = () => {
     state.run = null;
     commit();
     $('time').textContent = fmt(ms);
+    celebrate();
     return;
   }
   commit();
 };
+// Dopo FINISH: riquadro con gli ultimi 7 giorni, oggi si aggancia alla serie
+let partyTimer = 0;
+function celebrate() {
+  const n = streak(), box = $('party'), d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - 6);
+  let dots = '';
+  for (let i = 0; i < 7; i++) {
+    dots += `<i class="${state.days[key(d)] ? 'on' : ''}${i === 6 ? ' last' : ''}">${d.getDate()}</i>`;
+    d.setDate(d.getDate() + 1);
+  }
+  box.innerHTML = `<b>${n} ${n === 1 ? 'giorno' : 'giorni'} di fila</b><div>${dots}</div>`;
+  box.hidden = false;
+  clearTimeout(partyTimer);
+  partyTimer = setTimeout(() => { box.hidden = true; }, 3800);
+}
+$('party').onclick = () => { $('party').hidden = true; };
+
 $('pause').onclick = () => {
   const r = state.run;
   if (r.since) { r.acc = elapsed(); r.since = null; } else r.since = Date.now();
