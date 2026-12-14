@@ -4,8 +4,8 @@
 [hidden]{display:none!important}
 html{background:#05070d}
 body{font-family:var(--ff);color:var(--ink);min-height:100dvh;overflow-x:hidden}
-#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=3) center/cover}
-@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=3)}*{animation:none!important;transition:none!important}}
+#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=4) center/cover}
+@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=4)}*{animation:none!important;transition:none!important}}
 main{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom))}
 header{margin-bottom:14px}
 h1{font-size:min(10.4vw,46px);font-weight:800;line-height:1.06;letter-spacing:-.01em}
@@ -37,11 +37,6 @@ box-shadow:0 12px 30px rgba(42,134,240,.45),inset 0 1px 0 rgba(255,255,255,.55)}
 .month button{width:44px;height:44px;font-size:24px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .week{text-align:center;font-size:12px;color:var(--mut);margin-bottom:6px}
-#days button{aspect-ratio:1;border-radius:12px;font-size:14px;font-weight:600}
-#days button.now{border:2px solid var(--cy)}
-#days button.done{color:#fff;font-weight:800;border-color:rgba(255,255,255,.6);text-shadow:0 1px 3px rgba(0,0,0,.45);
-background:linear-gradient(135deg,#f472b6,#a855f7 50%,#22d3ee);background-size:180% 180%;animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 6px rgba(168,85,247,.45);background-position:0 0}50%{box-shadow:0 0 16px rgba(192,110,250,.9);background-position:100% 100%}}
 .hint{margin-top:10px;text-align:center;font-size:13px;color:var(--mut)}
 #log{list-style:none;margin-top:8px}
 #log li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -75,12 +70,17 @@ nav button[aria-current]{background:none}
 nav svg{box-sizing:content-box;padding:4px;border-radius:10px}
 nav button[aria-current] svg{background:rgba(125,180,255,.16)}
 
-/* Sfondo scelto, tasti opachi, giorni fatti in azzurro lucido */
+/* Sfondo scelto, tasti opachi, calendario a serie collegata */
 #bg{background-position:center bottom}
 #velo{opacity:1;background:linear-gradient(180deg,rgba(5,7,13,.35),rgba(5,7,13,.05) 45%,rgba(5,7,13,.35))}
 .go,.go.run{text-shadow:none;border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.go{background:#2c5f9e}
-.go.run{background:#9e3640}
-#days button.done{animation:none;border-color:rgba(190,230,255,.55);text-shadow:0 1px 2px rgba(0,30,60,.6);
-background:linear-gradient(180deg,#9fd8f5 0,#4aa8dc 46%,#1d7fba 52%,#2a95cc 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 8px rgba(0,0,0,.4)}
+.go{background:#1f5e63}
+.go.run{background:#9a5a3c}
 #velo{display:none}
+#days{column-gap:0;row-gap:6px}
+#days button{position:relative;isolation:isolate;height:42px;border:0;border-radius:0;background:none;font-size:15px;font-weight:600;transform:none}
+#days button.done{font-weight:800}
+#days button.done::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:calc(50% - 18px);right:calc(50% - 18px);background:#1f5e63;border-radius:18px}
+#days button.done.l::before{left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+#days button.done.r::before{right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+#days button.now::after{content:"";position:absolute;left:calc(50% - 3px);bottom:5px;width:6px;height:6px;border-radius:50%;background:#ff8a3d}

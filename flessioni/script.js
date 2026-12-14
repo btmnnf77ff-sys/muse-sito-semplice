@@ -40,7 +40,9 @@ function calendar() {
     b.textContent = n;
     b.dataset.k = k;
     b.disabled = k > today;
-    b.className = (state.days[k] ? 'done ' : '') + (k === today ? 'now' : '');
+    // l / r: il giorno prima / dopo è fatto, quindi la fascia della serie continua da quel lato
+    const near = j => state.days[key(new Date(y, m, n + j))];
+    b.className = [state.days[k] && 'done', state.days[k] && near(-1) && 'l', state.days[k] && near(1) && 'r', k === today && 'now'].filter(Boolean).join(' ');
     b.setAttribute('aria-pressed', !!state.days[k]);
     box.append(b);
   }
