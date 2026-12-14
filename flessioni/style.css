@@ -4,8 +4,8 @@
 [hidden]{display:none!important}
 html{background:#05070d}
 body{font-family:var(--ff);color:var(--ink);min-height:100dvh;overflow-x:hidden}
-#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=10) center/cover}
-@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=10)}*{animation:none!important;transition:none!important}}
+#bg{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;background:url(bg.gif?v=11) center/cover}
+@media(prefers-reduced-motion:reduce){#bg{background-image:url(bg.jpg?v=11)}*{animation:none!important;transition:none!important}}
 main{max-width:460px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom))}
 header{margin-bottom:14px}
 h1{font-size:min(10.4vw,46px);font-weight:800;line-height:1.06;letter-spacing:-.01em}
@@ -101,3 +101,54 @@ nav button[aria-current] svg{background:rgba(125,180,255,.16)}
 .push{margin-top:12px}
 .push p{margin:6px 0 10px;font-size:14px;color:var(--mut)}
 .push button{width:100%;min-height:48px;border-radius:24px;font-weight:600}
+
+/* Carattere nel progetto, serie in grande, timer a tutto schermo, copia dati, barra trascinabile */
+@font-face{font-family:"Manrope";src:url(manrope.woff?v=11) format("woff");font-weight:200 800;font-display:swap}
+h1{font-size:min(9vw,40px)}
+.hero{display:flex;flex-direction:column;gap:14px;margin-bottom:12px}
+.big{display:flex;align-items:center;gap:12px}
+.big b{font-size:64px;font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+.big span{font-size:15px;font-weight:600;color:var(--mut);line-height:1.25}
+.dots,#party div.dots{display:grid;grid-template-columns:repeat(7,1fr)}
+.dots i,#party i{font-style:normal}
+.dots i{position:relative;isolation:isolate;height:34px;line-height:34px;text-align:center;font-size:13px;font-weight:600;color:var(--mut)}
+.dots i.on{color:#fff}
+.dots i.on::before{content:"";position:absolute;z-index:-1;inset:0;background:#1f5e63}
+.dots i.on:first-child::before,.dots i:not(.on)+i.on::before{border-radius:17px 0 0 17px}
+.dots i.on:has(+i:not(.on))::before,.dots i.on:last-child::before{border-radius:0 17px 17px 0}
+.dots i:not(.on)+i.on:has(+i:not(.on))::before,.dots i:not(.on)+i.on:last-child::before{border-radius:17px}
+.dots i.last{color:#ffb888;font-weight:800}
+.clock{padding:16px}
+.stats{grid-template-columns:1fr 1fr}
+.backup{margin-top:12px}
+.backup p{font-size:14px;color:var(--mut);margin:6px 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two button{min-height:48px;border-radius:24px;font-weight:600;font-size:14px}
+#focus{position:fixed;inset:0;z-index:20;background:#05070d;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);animation:fade .35s ease both;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#count{font-size:180px;font-weight:800;line-height:1;color:#ffb888}
+#count.pop{animation:pop .9s cubic-bezier(.32,.72,0,1) both}
+#live{width:100%;max-width:428px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+#ftime{font-size:min(25vw,112px);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:auto}
+#rec{color:var(--mut);font-size:15px;font-weight:600;margin-bottom:auto}
+#finish{height:46dvh;border-radius:40px;background:#9a5a3c;border:1px solid rgba(255,255,255,.16);font-size:44px;font-weight:800;letter-spacing:.08em}
+#stop{margin-top:30px;padding:12px 30px;border-radius:24px}
+#sure,#weekly{left:16px;right:16px;max-width:428px;margin:0 auto;padding:22px 16px;text-align:center;border-radius:18px;background:#101624;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.7);animation:in .35s cubic-bezier(.32,.72,0,1) both}
+#sure{position:absolute;top:30%}
+#weekly{position:fixed;z-index:9;top:34%}
+#sure b,#weekly b{font-size:21px;font-weight:800}
+#sure p,#weekly p{margin:6px 0 14px;font-size:14px;color:var(--mut)}
+#sure button,#weekly button{width:100%;min-height:48px;border-radius:24px;font-weight:600;margin-top:8px}
+#yes{background:#9a5a3c}
+#wsave{background:#1f5e63}
+#party .new{display:inline-block;margin-bottom:10px;padding:4px 14px;border-radius:99px;background:#9a5a3c;font-size:13px;font-weight:800}
+#party .t{margin:14px 0 0;color:var(--mut);font-size:14px;font-weight:600}
+#toast{position:fixed;left:12px;right:12px;max-width:436px;margin:0 auto;z-index:30;top:calc(env(safe-area-inset-top) + 8px);padding:14px 16px;border-radius:18px;background:#121826;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.5);font-size:14px;font-weight:600;transform:translateY(-160%);opacity:0;pointer-events:none;transition:.5s cubic-bezier(.32,.72,0,1)}
+#toast.on{transform:none;opacity:1}
+nav{touch-action:none;user-select:none;-webkit-user-select:none}
+#slide{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 14px) / 3);border-radius:17px;background:rgba(125,180,255,.16);pointer-events:none;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+nav.drag #slide{transition:none;background:rgba(125,180,255,.24)}
+nav button{position:relative}
+nav button:active{transform:none}
+nav button[aria-current] svg{background:none}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(1.5)}30%{opacity:1}to{transform:scale(.9);opacity:.6}}

@@ -14,7 +14,7 @@ const fmt = ms => { const t = Math.floor(ms / 100); return `${pad(Math.floor(t /
 
 let frame = 0;
 function tick() {
-  $('time').textContent = fmt(elapsed());
+  $('ftime').textContent = fmt(elapsed());
   if (state.run && state.run.since) frame = requestAnimationFrame(tick);
 }
 
@@ -59,65 +59,181 @@ function log() {
   });
 }
 
+const bestMs = () => { const all = state.sessions.map(x => x.ms); if (state.best) all.push(state.best); return all.length ? Math.min(...all) : 0; };
+
+// ultimi 7 giorni, oggi per ultimo
+function weekDots() {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - 6);
+  let h = '';
+  for (let i = 0; i < 7; i++) {
+    h += `<i class="${state.days[key(d)] ? 'on' : ''}${i === 6 ? ' last' : ''}">${d.getDate()}</i>`;
+    d.setDate(d.getDate() + 1);
+  }
+  return h;
+}
+
+// il service worker non legge localStorage: gli lascio i giorni fatti per il testo della notifica
+async function share() {
+  try { (await caches.open('flessioni-stato')).put('stato', new Response(JSON.stringify(Object.keys(state.days)))); } catch (e) {}
+}
+
 function render() {
-  const done = !!state.days[key(new Date())], r = state.run;
+  const done = !!state.days[key(new Date())], n = streak();
   const day = new Date().toLocaleDateString('it-IT', { weekday: 'long' });
   $('today').textContent = day[0].toUpperCase() + day.slice(1) + (done ? ': fatto ✓' : ': da fare');
   $('today').classList.toggle('done', done);
-  $('main').textContent = r ? 'FINISH' : 'START';
-  $('main').classList.toggle('run', !!r);
-  $('extra').hidden = !r;
-  $('pause').textContent = r && !r.since ? 'Riprendi' : 'Pausa';
-  $('streak').textContent = streak();
+  $('streak').textContent = n;
+  $('slabel').innerHTML = (n === 1 ? 'giorno' : 'giorni') + '<br>di fila';
+  $('week').innerHTML = weekDots();
   $('total').textContent = Object.keys(state.days).length;
-  $('best').textContent = state.sessions.length || state.best ? fmt(Math.min(state.best || Infinity, ...state.sessions.map(s => s.ms))) : '–';
+  $('best').textContent = bestMs() ? fmt(bestMs()) : '–';
   calendar();
   log();
-  cancelAnimationFrame(frame);
-  tick();
+  share();
 }
 
 const commit = () => { save(); render(); };
 
-$('main').onclick = () => {
-  if (!state.run) state.run = { since: Date.now(), acc: 0 };
-  else {
-    const ms = elapsed();
-    state.sessions.unshift({ at: Date.now(), ms });
-    state.days[key(new Date())] = true;
-    state.best = Math.min(state.best || Infinity, ms);
-    state.run = null;
-    commit();
-    $('time').textContent = fmt(ms);
-    celebrate();
-    return;
-  }
-  commit();
-};
-// Dopo FINISH: riquadro con gli ultimi 7 giorni, oggi si aggancia alla serie
-let partyTimer = 0;
-function celebrate() {
-  const n = streak(), box = $('party'), d = new Date();
-  d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() - 6);
-  let dots = '';
-  for (let i = 0; i < 7; i++) {
-    dots += `<i class="${state.days[key(d)] ? 'on' : ''}${i === 6 ? ' last' : ''}">${d.getDate()}</i>`;
-    d.setDate(d.getDate() + 1);
-  }
-  box.innerHTML = `<b>${n} ${n === 1 ? 'giorno' : 'giorni'} di fila</b><div>${dots}</div>`;
-  box.hidden = false;
-  clearTimeout(partyTimer);
-  partyTimer = setTimeout(() => { box.hidden = true; }, 3800);
+// suoni del conto alla rovescia (l'audio si sblocca dentro il tocco su START)
+let ac = null, lock = null, cd = 0, sureMs = 0;
+function beep(f, len) {
+  try {
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.frequency.value = f; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+  } catch (e) {}
 }
-$('party').onclick = () => { $('party').hidden = true; };
+async function awake(on) {
+  try {
+    if (on) lock = await navigator.wakeLock.request('screen');
+    else if (lock) { await lock.release(); lock = null; }
+  } catch (e) {}
+}
 
+// schermata del timer a tutto schermo
+function showLive() {
+  $('focus').hidden = false;
+  $('count').hidden = $('stop').hidden = $('sure').hidden = true;
+  $('live').hidden = false;
+  $('rec').textContent = bestMs() ? 'Da battere: ' + fmt(bestMs()) : '';
+  $('pause').textContent = state.run.since ? 'Pausa' : 'Riprendi';
+  cancelAnimationFrame(frame);
+  tick();
+}
+function leave() { clearTimeout(cd); cancelAnimationFrame(frame); $('focus').hidden = true; awake(false); }
+
+$('main').onclick = () => {
+  if (state.run) return showLive();
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {}
+  let n = 3;
+  $('focus').hidden = false;
+  $('live').hidden = $('sure').hidden = true;
+  $('count').hidden = $('stop').hidden = false;
+  awake(true);
+  const step = () => {
+    if (!n) { beep(990, .45); state.run = { since: Date.now(), acc: 0 }; save(); showLive(); return; }
+    beep(660, .15);
+    const c = $('count');
+    c.textContent = n--;
+    c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    cd = setTimeout(step, 900);
+  };
+  step();
+};
+$('stop').onclick = leave;
+$('cancel').onclick = () => { state.run = null; leave(); commit(); };
 $('pause').onclick = () => {
   const r = state.run;
   if (r.since) { r.acc = elapsed(); r.since = null; } else r.since = Date.now();
-  commit();
+  save();
+  showLive();
 };
-$('cancel').onclick = () => { state.run = null; commit(); };
+$('finish').onclick = () => {
+  const ms = elapsed();
+  if (ms >= 10000) return finish(ms);
+  sureMs = ms;
+  $('sure').querySelector('b').textContent = `Solo ${Math.max(1, Math.round(ms / 1000))} s. Salvo davvero?`;
+  $('sure').hidden = false;
+};
+$('yes').onclick = () => finish(sureMs);
+$('no').onclick = () => { $('sure').hidden = true; };
+
+function finish(ms) {
+  const old = bestMs();
+  state.sessions.unshift({ at: Date.now(), ms });
+  state.days[key(new Date())] = true;
+  state.best = old ? Math.min(old, ms) : ms;
+  state.run = null;
+  leave();
+  commit();
+  celebrate(ms, !!old && ms < old);
+}
+
+let partyTimer = 0;
+function celebrate(ms, record) {
+  const n = streak(), box = $('party');
+  box.innerHTML = `${record ? '<span class="new">Nuovo record</span>' : ''}<b>${n} ${n === 1 ? 'giorno' : 'giorni'} di fila</b><div class="dots">${weekDots()}</div><p class="t">Tempo di oggi: ${fmt(ms)}</p>`;
+  box.hidden = false;
+  clearTimeout(partyTimer);
+  partyTimer = setTimeout(closeParty, 4500);
+}
+// dopo la festa: se l'ultima copia (o il primo giorno) ha più di 7 giorni, la propongo
+function closeParty() {
+  clearTimeout(partyTimer);
+  $('party').hidden = true;
+  const since = state.bk || Date.parse(Object.keys(state.days).sort()[0] + 'T00:00:00');
+  if (Date.now() - since >= 7 * 864e5) $('weekly').hidden = false;
+}
+$('party').onclick = closeParty;
+
+let toastTimer = 0;
+function toast(m) {
+  $('toast').textContent = m;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3200);
+}
+
+// copia di sicurezza: solo giorni, sessioni e record (mai il codice delle notifiche)
+async function backup() {
+  const name = `flessioni-${key(new Date())}.json`;
+  const json = JSON.stringify({ app: 'flessioni', days: state.days, sessions: state.sessions, best: state.best || null });
+  const file = new File([json], name, { type: 'application/json' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
+    else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file); a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') toast('Non sono riuscito a salvare la copia.');
+    return;
+  }
+  state.bk = Date.now();
+  save();
+  $('weekly').hidden = true;
+  toast('Copia pronta.');
+}
+$('bk').onclick = backup;
+$('wsave').onclick = backup;
+$('wlater').onclick = () => { $('weekly').hidden = true; };
+$('rs').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (d.app !== 'flessioni' || !d.days || !Array.isArray(d.sessions) || !d.sessions.every(x => Number.isFinite(x.at) && Number.isFinite(x.ms))) throw new Error();
+    if (!confirm('Sostituire i dati di questo telefono con quelli della copia?')) return;
+    state = { days: d.days, sessions: d.sessions, best: Number.isFinite(d.best) ? d.best : null, run: null, bk: Date.now() };
+    commit();
+    toast('Dati ripristinati.');
+  } catch (err) { toast('Questo file non è una copia valida.'); }
+};
 $('days').onclick = e => {
   const k = e.target.dataset.k;
   if (!k || e.target.disabled) return;
@@ -134,15 +250,36 @@ $('log').onclick = e => {
 };
 $('prev').onclick = () => { shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1); calendar(); };
 $('next').onclick = () => { shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1); calendar(); };
-document.querySelector('nav').onclick = e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  for (const n of document.querySelectorAll('nav button')) {
+const bar = document.querySelector('nav'), slide = $('slide'), tabs = [...bar.querySelectorAll('button')];
+const current = () => tabs.findIndex(b => b.hasAttribute('aria-current'));
+function show(b) {
+  if (b.hasAttribute('aria-current')) return;
+  for (const n of tabs) {
     const on = n === b;
     on ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current');
     $('v-' + n.dataset.v).hidden = !on;
   }
   scrollTo(0, 0);
-};
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+}
+// barra in basso: tocco, oppure dito trascinato da una sezione all'altra
+let drag = false;
+function follow(e) {
+  const r = bar.getBoundingClientRect(), w = (r.width - 14) / 3;
+  const x = Math.min(2 * w, Math.max(0, e.clientX - r.left - 7 - w / 2));
+  slide.style.transform = `translateX(${x}px)`;
+  show(tabs[Math.round(x / w)]);
+}
+const drop = () => { drag = false; bar.classList.remove('drag'); slide.style.transform = `translateX(${current() * 100}%)`; };
+bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); follow(e); });
+bar.addEventListener('pointermove', e => { if (drag) follow(e); });
+bar.addEventListener('pointerup', drop);
+bar.addEventListener('pointercancel', drop);
+bar.onclick = e => { const b = e.target.closest('button'); if (b) { show(b); drop(); } }; // tastiera
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  render();
+  if (state.run) { awake(true); showLive(); }
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 render();
+if (state.run) showLive(); // app riaperta a sessione in corso
