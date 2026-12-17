@@ -1,9 +1,8 @@
 name: Promemoria flessioni
 on:
   schedule:
-    # un po' prima delle 18: GitHub spesso parte in ritardo
-    - cron: "47 17 * * *"
-      timezone: "Europe/Rome"
+    # 16:47 UTC = 17:47 a Roma in inverno (GitHub spesso parte in ritardo)
+    - cron: "47 16 * * *"
   workflow_dispatch:
 permissions:
   contents: read
