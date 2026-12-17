@@ -87,6 +87,9 @@ function render() {
   $('streak').textContent = n;
   $('slabel').innerHTML = (n === 1 ? 'giorno' : 'giorni') + '<br>di fila';
   $('week').innerHTML = weekDots();
+  $('phrase').textContent = phrase();
+  const t = weekTarget(), wb = weekBest();
+  $('chal').textContent = !t ? '' : wb && wb < t ? `Sfida della settimana battuta ✓ ${fmt(wb)}` : `Sfida della settimana: batti ${fmt(t)}`;
   $('total').textContent = Object.keys(state.days).length;
   $('best').textContent = bestMs() ? fmt(bestMs()) : '–';
   calendar();
@@ -117,7 +120,7 @@ function showLive() {
   $('focus').hidden = false;
   $('count').hidden = $('stop').hidden = $('sure').hidden = true;
   $('live').hidden = false;
-  $('rec').textContent = bestMs() ? 'Da battere: ' + fmt(bestMs()) : '';
+  $('rec').textContent = weekTarget() ? 'Sfida: batti ' + fmt(weekTarget()) : bestMs() ? 'Da battere: ' + fmt(bestMs()) : '';
   $('pause').textContent = state.run.since ? 'Pausa' : 'Riprendi';
   cancelAnimationFrame(frame);
   tick();
@@ -161,20 +164,20 @@ $('yes').onclick = () => finish(sureMs);
 $('no').onclick = () => { $('sure').hidden = true; };
 
 function finish(ms) {
-  const old = bestMs();
+  const old = bestMs(), tgt = weekTarget(), wk = !!tgt && ms < tgt && !(weekBest() && weekBest() < tgt);
   state.sessions.unshift({ at: Date.now(), ms });
   state.days[key(new Date())] = true;
   state.best = old ? Math.min(old, ms) : ms;
   state.run = null;
   leave();
   commit();
-  celebrate(ms, !!old && ms < old);
+  celebrate(ms, !!old && ms < old, wk);
 }
 
 let partyTimer = 0;
-function celebrate(ms, record) {
+function celebrate(ms, record, wk) {
   const n = streak(), box = $('party');
-  box.innerHTML = `${record ? '<span class="new">Nuovo record</span>' : ''}<b>${n} ${n === 1 ? 'giorno' : 'giorni'} di fila</b><div class="dots">${weekDots()}</div><p class="t">Tempo di oggi: ${fmt(ms)}</p>`;
+  box.innerHTML = `${record ? '<span class="new">Nuovo record</span> ' : ''}${wk ? '<span class="new">Record della settimana</span>' : ''}<b>${n} ${n === 1 ? 'giorno' : 'giorni'} di fila</b><div class="dots">${weekDots()}</div><p class="t">Tempo di oggi: ${fmt(ms)}</p>`;
   box.hidden = false;
   clearTimeout(partyTimer);
   partyTimer = setTimeout(closeParty, 4500);
