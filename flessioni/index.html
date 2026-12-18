@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="20 flessioni">
 <title>20 flessioni al giorno</title>
-<link rel="apple-touch-icon" href="icon-180.png?v=12">
-<link rel="icon" href="icon-180.png?v=12">
-<link rel="manifest" href="manifest.webmanifest?v=12">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="apple-touch-icon" href="icon-180.png?v=13">
+<link rel="icon" href="icon-180.png?v=13">
+<link rel="manifest" href="manifest.webmanifest?v=13">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -19,7 +19,7 @@
 <header><b class="n">20<i></i></b><p id="today" class="pill" aria-live="polite"></p></header>
 <main>
   <h1><span>FLESSIONI.</span><span class="out">OGNI GIORNO.</span></h1>
-  <p id="phrase"></p>
+  <p id="phrase"><b></b><small></small></p>
 
 <section id="v-timer">
   <div class="card hero"><div class="big"><b id="streak">0</b><span id="slabel">giorni<br>di fila</span></div><div id="week" class="dots"></div></div>
@@ -27,12 +27,6 @@
   <div class="stats">
     <div class="card"><b id="total">0</b><small>Giorni fatti</small></div>
     <div class="card"><b id="best">–</b><small>Miglior tempo</small></div>
-  </div>
-  <div class="card push">
-    <h2>Promemoria alle 18</h2>
-    <p id="push-msg" aria-live="polite"></p>
-    <button id="push-on">Attiva le notifiche</button>
-    <button id="push-copy" hidden>Copia il codice per GitHub</button>
   </div>
 </section>
 
@@ -50,6 +44,13 @@
   <div class="card backup"><h2>I tuoi dati</h2><p>Stanno solo sul telefono. Ogni tanto salva una copia.</p>
     <div class="two"><button id="bk">Salva copia</button><button id="rs">Ripristina</button></div>
     <input id="file" type="file" accept=".json,application/json" hidden></div>
+  <div class="card push">
+    <h2>Promemoria alle 18</h2>
+    <p id="push-msg" aria-live="polite"></p>
+    <button id="push-on">Attiva le notifiche</button>
+    <button id="push-copy" hidden>Copia il codice per GitHub</button>
+  </div>
+
 </section>
 </main>
 
@@ -71,8 +72,8 @@
   <button data-v="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</button>
   <button data-v="log"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Registro</button>
 </nav>
-<script src="phrases.js?v=12"></script>
-<script src="script.js?v=12"></script>
-<script src="push.js?v=12"></script>
+<script src="phrases.js?v=13"></script>
+<script src="script.js?v=13"></script>
+<script src="push.js?v=13"></script>
 </body>
 </html>

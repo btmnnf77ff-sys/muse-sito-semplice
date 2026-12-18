@@ -1,6 +1,6 @@
 // Notifiche + uso senza internet (prima la rete, se manca la copia salvata)
-const CACHE = 'flessioni-v12';
-const FILES = ['./', 'index.html', 'style.css?v=12', 'phrases.js?v=12', 'script.js?v=12', 'push.js?v=12', 'manrope.woff?v=12', 'bg.gif?v=12', 'bg.jpg?v=12', 'icon-180.png?v=12', 'manifest.webmanifest?v=12'];
+const CACHE = 'flessioni-v13';
+const FILES = ['./', 'index.html', 'style.css?v=13', 'phrases.js?v=13', 'script.js?v=13', 'push.js?v=13', 'manrope.woff?v=13', 'bg.gif?v=13', 'bg.jpg?v=13', 'icon-180.png?v=13', 'manifest.webmanifest?v=13'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

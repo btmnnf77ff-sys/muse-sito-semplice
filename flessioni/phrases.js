@@ -41,9 +41,9 @@ function phrase() {
   const size = Q.length + D.length, cycle = Math.floor(day / size), order = [...Array(size).keys()], r = rnd(cycle + 7);
   for (let i = size - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   const pick = order[day % size];
-  if (pick >= Q.length) { const t = D[pick - Q.length](); if (t) return t; }
+  if (pick >= Q.length) { const t = D[pick - Q.length](); if (t) return [t, '']; }
   const q = Q[(pick >= Q.length ? day : pick) % Q.length];
-  return `${q[0]} — ${q[1]}`;
+  return [q[0], q[1]];
 }
 
 // sfida: il miglior tempo della settimana scorsa (settimana da lunedì)

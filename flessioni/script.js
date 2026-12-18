@@ -87,7 +87,9 @@ function render() {
   $('streak').textContent = n;
   $('slabel').innerHTML = (n === 1 ? 'giorno' : 'giorni') + '<br>di fila';
   $('week').innerHTML = weekDots();
-  $('phrase').textContent = phrase();
+  const ph = phrase();
+  $('phrase').firstChild.textContent = ph[0];
+  $('phrase').lastChild.textContent = ph[1] ? '— ' + ph[1] : '';
   const t = weekTarget(), wb = weekBest();
   $('chal').textContent = !t ? '' : wb && wb < t ? `Sfida della settimana battuta ✓ ${fmt(wb)}` : `Sfida della settimana: batti ${fmt(t)}`;
   $('total').textContent = Object.keys(state.days).length;
